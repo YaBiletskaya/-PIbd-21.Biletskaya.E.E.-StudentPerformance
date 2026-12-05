@@ -94,5 +94,20 @@ namespace PIbd_21.Biletskaya.E.E._StudentPerformance
         {
             OpenForm<AcademicPerformanceForm>("Успеваемость студентов");
         }
+
+        private void wordReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenForm<WordReportForm>("Отчет по справочникам");
+        }
+
+        private void excelReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenForm<ExcelReportForm>("Отчет по преподавателям");
+        }
+
+        private void pdfReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenForm<PdfReportForm>("Отчет об успеваемости");
+        }
     }
 }

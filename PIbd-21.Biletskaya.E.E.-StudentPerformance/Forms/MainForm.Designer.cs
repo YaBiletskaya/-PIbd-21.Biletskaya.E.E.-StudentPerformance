@@ -42,6 +42,10 @@
             назначенияПреподавателейToolStripMenuItem = new ToolStripMenuItem();
             дисциплиныПреподавателейtoolStripMenuItem = new ToolStripMenuItem();
             успеваемостьСтудентовToolStripMenuItem = new ToolStripMenuItem();
+            отчетыToolStripMenuItem = new ToolStripMenuItem();
+            wordReportToolStripMenuItem = new ToolStripMenuItem();
+            excelReportToolStripMenuItem = new ToolStripMenuItem();
+            pdfReportToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -60,7 +64,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { справочникиToolStripMenuItem, операцииToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { справочникиToolStripMenuItem, операцииToolStripMenuItem, отчетыToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 28);
@@ -138,6 +142,34 @@
             успеваемостьСтудентовToolStripMenuItem.Text = "Успеваемость студентов";
             успеваемостьСтудентовToolStripMenuItem.Click += успеваемостьСтудентовToolStripMenuItem_Click;
             // 
+            // отчетыToolStripMenuItem
+            // 
+            отчетыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportToolStripMenuItem, excelReportToolStripMenuItem, pdfReportToolStripMenuItem });
+            отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
+            отчетыToolStripMenuItem.Size = new Size(73, 24);
+            отчетыToolStripMenuItem.Text = "Отчеты";
+            // 
+            // wordReportToolStripMenuItem
+            // 
+            wordReportToolStripMenuItem.Name = "wordReportToolStripMenuItem";
+            wordReportToolStripMenuItem.Size = new Size(312, 26);
+            wordReportToolStripMenuItem.Text = "Выгрузка справочников в Word";
+            wordReportToolStripMenuItem.Click += wordReportToolStripMenuItem_Click;
+            // 
+            // excelReportToolStripMenuItem
+            // 
+            excelReportToolStripMenuItem.Name = "excelReportToolStripMenuItem";
+            excelReportToolStripMenuItem.Size = new Size(312, 26);
+            excelReportToolStripMenuItem.Text = "Выгрузка отчета в Excel";
+            excelReportToolStripMenuItem.Click += excelReportToolStripMenuItem_Click;
+            // 
+            // pdfReportToolStripMenuItem
+            // 
+            pdfReportToolStripMenuItem.Name = "pdfReportToolStripMenuItem";
+            pdfReportToolStripMenuItem.Size = new Size(312, 26);
+            pdfReportToolStripMenuItem.Text = "Выгрузка отчета в PDF";
+            pdfReportToolStripMenuItem.Click += pdfReportToolStripMenuItem_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -168,5 +200,9 @@
         private ToolStripMenuItem назначенияПреподавателейToolStripMenuItem;
         private ToolStripMenuItem успеваемостьСтудентовToolStripMenuItem;
         private ToolStripMenuItem дисциплиныПреподавателейtoolStripMenuItem;
+        private ToolStripMenuItem отчетыToolStripMenuItem;
+        private ToolStripMenuItem wordReportToolStripMenuItem;
+        private ToolStripMenuItem excelReportToolStripMenuItem;
+        private ToolStripMenuItem pdfReportToolStripMenuItem;
     }
 }
