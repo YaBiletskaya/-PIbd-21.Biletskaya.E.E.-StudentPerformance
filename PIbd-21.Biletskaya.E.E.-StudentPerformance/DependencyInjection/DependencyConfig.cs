@@ -1,5 +1,6 @@
 ﻿using PIbd_21.Biletskaya.E.E._StudentPerformance.Data;
 using PIbd_21.Biletskaya.E.E._StudentPerformance.Forms;
+using PIbd_21.Biletskaya.E.E._StudentPerformance.Reports;
 using PIbd_21.Biletskaya.E.E._StudentPerformance.Repositories;
 using PIbd_21.Biletskaya.E.E._StudentPerformance.Repositories.Implementations;
 using System;
@@ -27,6 +28,9 @@ public class DependencyConfig
         container.RegisterType<ITeachingAssignmentRepository, TeachingAssignmentRepository>();
         container.RegisterType<IAcademicPerformanceRepository, AcademicPerformanceRepository>();
         container.RegisterType<ITeachingAssignmentDisciplineRepository, TeachingAssignmentDisciplineRepository>();
+        container.RegisterType<WordReport>();
+        container.RegisterType<ExcelReport>();
+        container.RegisterType<PdfReport>();
 
         container.RegisterType<FacultyForm>();
         container.RegisterType<FacultyEditForm>();
@@ -45,7 +49,10 @@ public class DependencyConfig
         container.RegisterType<TeachingAssignmentDisciplineEditForm>();
         container.RegisterType<AcademicPerformanceForm>();
         container.RegisterType<AcademicPerformanceEditForm>();
-        
+        container.RegisterType<WordReportForm>();
+        container.RegisterType<ExcelReportForm>(); 
+        container.RegisterType<PdfReportForm>();
+
 
         return container;
     }
