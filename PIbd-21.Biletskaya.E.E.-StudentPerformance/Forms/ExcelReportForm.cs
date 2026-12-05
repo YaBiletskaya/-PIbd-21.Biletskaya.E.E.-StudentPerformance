@@ -29,6 +29,12 @@ namespace PIbd_21.Biletskaya.E.E._StudentPerformance.Forms
 
             buttonGenerate.Click += buttonGenerate_Click;
             buttonClose.Click += buttonClose_Click;
+
+            comboBoxEntity.Items.Add("Преподаватель");
+            comboBoxEntity.Items.Add("Дисциплина");
+            comboBoxEntity.Items.Add("Кафедра");
+
+            comboBoxEntity.SelectedIndex = 0;
         }
 
         private void buttonGenerate_Click(object? sender, EventArgs e)
@@ -52,14 +58,21 @@ namespace PIbd_21.Biletskaya.E.E._StudentPerformance.Forms
             dialog.Filter = "Файл Excel (*.xlsx)|*.xlsx";
             dialog.DefaultExt = "xlsx";
             dialog.AddExtension = true;
-            dialog.FileName = "Отчет_по_преподавателям.xlsx";
+            dialog.FileName = comboBoxEntity.SelectedIndex switch
+            {
+                0 => "Отчет_по_Преподавателям.xlsx",
+                1 => "Отчет_по_Дисциплинам.xlsx",
+                2 => "Отчет_по_Кафедрам.xlsx",
+                _ => "Отчет.xlsx"
+            };
 
             if (dialog.ShowDialog() != DialogResult.OK)
                 return;
 
             try
             {
-                _report.Generate(
+                _report.Generate( 
+                    comboBoxEntity.SelectedItem!.ToString()!,
                     startDate,
                     endDate,
                     dialog.FileName);

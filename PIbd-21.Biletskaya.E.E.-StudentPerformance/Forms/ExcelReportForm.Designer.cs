@@ -34,6 +34,8 @@
             dateTimePickerEnd = new DateTimePicker();
             buttonClose = new Button();
             buttonGenerate = new Button();
+            labelEntity = new Label();
+            comboBoxEntity = new ComboBox();
             SuspendLayout();
             // 
             // labelStartDate
@@ -50,7 +52,7 @@
             dateTimePickerStart.Format = DateTimePickerFormat.Short;
             dateTimePickerStart.Location = new Point(12, 53);
             dateTimePickerStart.Name = "dateTimePickerStart";
-            dateTimePickerStart.Size = new Size(250, 27);
+            dateTimePickerStart.Size = new Size(146, 27);
             dateTimePickerStart.TabIndex = 1;
             // 
             // labelEndDate
@@ -67,7 +69,7 @@
             dateTimePickerEnd.Format = DateTimePickerFormat.Short;
             dateTimePickerEnd.Location = new Point(12, 139);
             dateTimePickerEnd.Name = "dateTimePickerEnd";
-            dateTimePickerEnd.Size = new Size(250, 27);
+            dateTimePickerEnd.Size = new Size(146, 27);
             dateTimePickerEnd.TabIndex = 3;
             // 
             // buttonClose
@@ -90,11 +92,31 @@
             buttonGenerate.Text = "Сформировать отчет";
             buttonGenerate.UseVisualStyleBackColor = true;
             // 
+            // labelEntity
+            // 
+            labelEntity.Font = new Font("Arial Narrow", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            labelEntity.Location = new Point(174, 74);
+            labelEntity.Name = "labelEntity";
+            labelEntity.Size = new Size(206, 25);
+            labelEntity.TabIndex = 9;
+            labelEntity.Text = "Выберите справочник:";
+            // 
+            // comboBoxEntity
+            // 
+            comboBoxEntity.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxEntity.FormattingEnabled = true;
+            comboBoxEntity.Location = new Point(203, 102);
+            comboBoxEntity.Name = "comboBoxEntity";
+            comboBoxEntity.Size = new Size(151, 28);
+            comboBoxEntity.TabIndex = 10;
+            // 
             // ExcelReportForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(288, 262);
+            ClientSize = new Size(391, 262);
+            Controls.Add(comboBoxEntity);
+            Controls.Add(labelEntity);
             Controls.Add(buttonClose);
             Controls.Add(buttonGenerate);
             Controls.Add(dateTimePickerEnd);
@@ -114,5 +136,7 @@
         private DateTimePicker dateTimePickerEnd;
         private Button buttonClose;
         private Button buttonGenerate;
+        private Label labelEntity;
+        private ComboBox comboBoxEntity;
     }
 }
